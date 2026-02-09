@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=pipConvAvg5pctNE
-#SBATCH --cpus-per-task=40
-#SBATCH --mem=50G
+#SBATCH --cpus-per-task=30
+#SBATCH --mem=250G
 #SBATCH --time=70:00:00
 #SBATCH --output=logs/conv5pct_avg_nonexcluded_%j.out
 #SBATCH --error=logs/conv5pct_avg_nonexcluded_%j.err
@@ -31,6 +31,7 @@ export MAX_ATTACKS=100000000
 export CHUNK_SIZE=10000
 export HW95_TOL=0.05
 export REQUIRE_STABLE=3
+export ENFORCE_HW95=0
 export BASE_SEED=12345
 export THRESH_PROP=1.0
 export OUT_DIR=$PIP_ROOT/results_converge_5pct_avg_nonexcluded
